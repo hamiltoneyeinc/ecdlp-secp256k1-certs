@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "date_iso": "2026-11-28",
+  "ops_sha256": "620f32334ba86293fcd755f66d555b2496893a30538783312f6cf6be56910579",
+  "qubits": 1306,
+  "classical_bits": 2015,
+  "emitted_ops": 12756958,
+  "shots_per_draw": 102400,
+  "draws_completed": 25,
+  "draws_passed_000": 25,
+  "total_kvm_shots_000": 2560000,
+  "draw_00_avg_toffoli": 829597.153,
+  "draw_00_score": 1083453682,
+  "min_avg_toffoli": 829582.5,
+  "max_avg_toffoli": 829597.153,
+  "mean_avg_toffoli": 829592.57,
+  "mean_score": 1083448458,
+  "draws": {
+    "draw_00": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829597.153,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_01": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829596.192,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_02": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829594.53,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_03": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829592.159,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_04": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829590.361,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_05": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829591.366,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_06": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829596.557,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_07": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829595.804,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_08": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829595.427,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_09": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829593.173,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_10": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829594.56,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_11": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829590.742,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_12": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829592.735,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_13": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829593.496,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_14": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829594.288,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_15": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829582.5,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_16": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829591.947,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_17": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829593.942,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_18": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829591.513,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_19": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829587.481,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_20": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829591.967,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_21": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829593.183,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_22": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829593.706,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_23": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829591.087,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    },
+    "draw_24": {
+      "ok": 1,
+      "qubits": 1306,
+      "avg_toffoli": 829588.39,
+      "classical_mismatches": 0,
+      "phase_garbage": 0,
+      "ancilla_garbage": 0
+    }
+  }
+}

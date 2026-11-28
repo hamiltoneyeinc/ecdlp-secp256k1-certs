@@ -1,0 +1,62 @@
+# Hardened Low-Error `secp256k1` Quantum Point-Addition Circuit (`ECDLP.ai` Track A)
+
+**Author:** Christopher Hamilton, O.D. (Independent Researcher)  
+**Contact:** `christopherhamiltonresearch@gmail.com`  
+**Manuscript:** [paper/main.pdf](paper/main.pdf) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/
+
+This repository holds a reproducible, low-error reversible quantum circuit construction for mixed affine `secp256k1` point addition (`P <- P + Q`, quantum `P`, classical `Q`). It targets the 102,400-shot private-seed [`ECDLP.ai`](https://ecdlp.ai/?track=point-add-secp256k1-v1) (`point-add-secp256k1-v1`) benchmark and extends `zuiris`'s 124-tick `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`) to 138 ticks.
+
+## Key Verified Metrics
+
+| Metric | Snapshot Leader (`@gnuchev` `sub_mvhtk0hd_3ka8qy`, `2026-11-28 11:02 UTC`) | This Circuit (`Draw 00`) | Delta |
+|---|---:|---:|---:|
+| Peak logical qubits | `1,360` | **`1,306`** | **`-54`** |
+| Classical bits | `1,907` | `2,015` | `+108` |
+| Emitted operations | `13,238,393` | **`12,756,958`** | **`-481,435`** (`-96` nonce tail) |
+| Avg executed `CCX+CCZ` (depth = count) | `863,767` | **`829,597`** (`829,597.153`) | **`-34,170`** |
+| Contest score (`Q x round(avg CCX+CCZ)`) | `1,174,723,120` | **`1,083,453,682`** | **`-91,269,438` (`-7.769%`)** |
+| 25-draw local KVM mean `CCX+CCZ` (`2,560,000` shots) | — | **`829,592.570`** (stdev `3.181`) | Score at rounded mean: **`1,083,448,458` (`-7.770%`)** |
+| `ops.bin` SHA-256 | `ddfc74d8...7aaa3a` | **`620f32334ba86293...6910579`** | Deterministic `env -i` overlay |
+
+- **Provenance and cost disclosure:** The `-7.769%` reduction below `@gnuchev` comes primarily from porting `zuiris`'s `1,227 q x 721,696 T` `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`). Low-error hardening adds `+79` logical qubits and `+107,901` Draw-0 `CCX+CCZ` (`+14.95%`) above raw `b4f4db0a76`.
+- **Scope and error rates:** This circuit optimizes one mixed affine point-addition primitive with logical qubits only. It carries no implication for current ECDSA security and is approximate on uniform random inputs (not exact for adversarial inputs). Corrected 12-bit `t0_m_on` dual-schedule 100M-walk holdouts measure `0 / 100M` overflows (`0` unparked, 95% UB `<= 3.00e-8`) on `Q62_DIV (0..126)` and `2 / 100M` overflows (`tick 64: 1`, `tick 70: 1`, `0` unparked, 95% CI `[2.42e-9, 7.22e-8]`, 95% UB `<= 6.30e-8`) on `Q62_MUL (36..126)`. Combined with `~9.2e-9` analytical non-walk terms, the hybrid per-shot estimate is point `~2.9e-8`/shot (`~0.3%`/102.4k draw) with companion upper bound `~1.0e-7`–`1.1e-7`/shot (`~1.1%`/draw); we do not claim a `>10x` reduction below `@gnuchev`'s modeled `~1.2e-7`/shot (`1.2%`/draw). End-to-end testing observed `0` failures in `7,693,120` distinct shots across 3 disjoint SHAKE256 domains (one-sided 95% Clopper-Pearson UB `<= 3.90e-7`/shot) and `0 / 2,048` sampled output disagreements against `@gnuchev`. Official `#1` rank is claimed only after trusted `ECDLP.ai` server reproduction.
+- **Track B (`ecdsa.fail`) Compiler Note:** See [SUBMISSION_TRACK_B.md](SUBMISSION_TRACK_B.md) for a zero-measurement exact compiler pass on unmodified `b4f4db0a76` (`-26.000` `CCX+CCZ`, `-1,408,260` total emitted ops = `-1,408,234` non-Toffoli/Clifford ops, identical `101/64/0` error counts across `50,176` unbiased shots, `12/11/0` in offline KVM without nonce grinding). It is archived as a research note only and is not submitted to `ecdsa.fail`.
+
+## Upstream Licensing & Apache 2.0 Compliance
+
+Upstream `Layr-Labs/ecdsafail-challenge` omits a root `LICENSE` file in GitHub, **but** Eigen Labs' official [`https://ecdsa.fail/terms`](https://ecdsa.fail/terms) (Effective October 7, 2026) **Section 5 ("Winning submissions — Apache 2.0 grant")** explicitly incorporates every submission promoted to `main` under the **Apache License 2.0**, granting all downstream recipients a perpetual, irrevocable, worldwide, royalty-free Apache 2.0 license (including patent grant) to reproduce, prepare derivative works, and distribute it. Commit `b4f4db0a76538e25851b771a727bc2b4d2b5919d` (`zuiris`, `2026-11-20`) is identical to `main`, `ecdlp-contest/ecdlp-point-add` is MIT, and unmodified `zkp_ecc` harness files are CC-BY-4.0 ([NOTICE](NOTICE)). Even with Apache 2.0 rights confirmed, this repository ships minimal unified diffs rather than upstream source trees and bundles verbatim [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) and Apache 2.0 Section 4 `NOTICE` (`patches/new_files/{LICENSE-APACHE-2.0,NOTICE}`):
+- `patches/zuiris_b4f4db0a76_to_tracka_final.patch` (`+140 / -68` lines across 9 modified files against pristine `b4f4db0a76538e25851b771a727bc2b4d2b5919d`, omitting the 8-line upstream `stream_pipeline.rs` preimage) and `patches/new_files/` (our 10 original Track A files + `LICENSE-APACHE-2.0` + `NOTICE`);
+- `patches/zuiris_b4f4db0a76_to_trackb.patch` (`+82 / -2` lines on `mod.rs` against pristine `b4f4db0a76`) and `patches/trackb_new_files/` (our 4 original Track B files reproducing `917aa76c...`);
+- `scripts/build_from_upstream.sh` to clone pinned `ecdlp-contest/ecdlp-point-add@534e0baa4355732c768208dbc2bdcec592c6184e` and `Layr-Labs/ecdsafail-challenge@b4f4db0a76538e25851b771a727bc2b4d2b5919d`, apply our Track A patch with `patch -p1 --binary --fuzz=0`, copy `patches/new_files/`, build `ops.bin`, and verify SHA-256 `620f32334ba86293fcd755f66d555b2496893a30538783312f6cf6be56910579`;
+- Clean-room dual C++17 verifiers (`verifiers/ecdsa_v1.cpp` and blind `verifiers/ecdsa_v2.cpp`, disclosed 2-line ABI fix in [AUDIT.md](AUDIT.md)), corrected 12-bit `t0_m_on` walk-census tool (`verifiers/a2_walk_census.cpp`), 25-draw seed/result manifests (`validation/`), and manuscript (`paper/main.pdf`).
+
+## Reproduction
+
+```bash
+sha256sum -c --strict SHA256SUMS
+./scripts/build_from_upstream.sh
+python3 verifiers/verify_all.py --ops-final ./build_out/ops.bin
+# Optional: run corrected dual-schedule 100M-walk holdouts (Q62_DIV 0..126 and Q62_MUL 36..126)
+# Note: exits 1 when reproducing the 2 expected Q62_MUL holdout overflows (ticks 64, 70)
+g++ -O3 -std=c++17 -pthread verifiers/a2_walk_census.cpp -o /tmp/a2_walk_census
+/tmp/a2_walk_census --verify-existing 100000000 8 patches/new_files/leapfrog_data/a2_hard_steps.txt patches/new_files/leapfrog_data/a2_hard_anch.txt
+```
+
+## Licensing and Attribution
+
+- **Original code, verifiers, census tooling, and our added patch lines:** MIT License ([LICENSE](LICENSE)). *(Diff context lines in the patch files originate from promoted `main` commit `Layr-Labs/ecdsafail-challenge@b4f4db0a76538e25851b771a727bc2b4d2b5919d`, licensed under Apache License 2.0 per `https://ecdsa.fail/terms` Section 5 — see [LICENSE-APACHE-2.0](LICENSE-APACHE-2.0) and `patches/new_files/NOTICE`.)*
+- **Manuscript, transcripts, and validation manifests:** CC-BY-4.0 ([LICENSE-DATA](LICENSE-DATA)).
+- **Third-party attribution:** Unmodified `zkp_ecc` harness files (`src/{circuit,sim,weierstrass_elliptic_curve}.rs`, DOI `10.5281/zenodo.19196956`, CC-BY-4.0) are credited in [NOTICE](NOTICE). Lead architectural lineage is credited to `zuiris` (`b4f4db0a76`, `e3b5c51f`, 124-tick `LFA2` base extended here to 138 ticks), `@gnuchev` (`sub_mvhtk0hd_3ka8qy`, low-error hardening and 25-draw bar), `spookyfrog 14`/`jackylee0424`, `BitWonka`, `white-noise`, Matt Zweil (`@mochimodev`, GCD Skywalk limiting contracts carried verbatim in `patches/new_files/SUBMISSION.md`), and C. Gidney (`arXiv:1709.06648`, `arXiv:2505.15917`).
+- **Disclosure:** Cloud-hosted AI systems (Gemini 4 Neon, OpenAI Codex/GPT-6.2, and Claude Opus 5.5) assisted with search orchestration, compiler passes, clean-room verifiers, and drafting. None of this work is formally peer reviewed. Christopher Hamilton takes full responsibility for all claims.
+
+## Citation (BibTeX)
+
+```bibtex
+@software{hamilton2026ecdlp,
+  author  = {Hamilton, Christopher},
+  title   = {Hardened Low-Error secp256k1 Quantum Point-Addition Circuit (ECDLP.ai Track A)},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/hamiltoneyeinc/ecdlp-secp256k1-certs}
+}
+```

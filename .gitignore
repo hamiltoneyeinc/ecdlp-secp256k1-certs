@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+build_out/
+target/
+*.bin
+.DS_Store

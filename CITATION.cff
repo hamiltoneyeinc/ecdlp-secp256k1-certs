@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Hardened Low-Error secp256k1 Quantum Point-Addition Circuit (ECDLP.ai Track A)"
+message: "Mixed-license release: original code, verifiers, census tooling, and our added patch lines are MIT; upstream Layr-Labs/ecdsafail-challenge@b4f4db0a76 promoted main base is Apache-2.0 per https://ecdsa.fail/terms Section 5 (LICENSE-APACHE-2.0); manuscript, transcripts, and unmodified zkp_ecc NOTICE are CC-BY-4.0. Please cite this release and its Zenodo DOI."
+type: software
+version: "1.0.0"
+date-released: "2026-11-28"
+authors:
+  - family-names: Hamilton
+    given-names: Christopher
+    name-suffix: "O.D."
+    email: christopherhamiltonresearch@gmail.com
+    affiliation: Independent Researcher
+repository-code: "https://github.com/hamiltoneyeinc/ecdlp-secp256k1-certs"
+url: "https://hamiltoneyeinc.github.io/"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - quantum circuits
+  - secp256k1
+  - elliptic curve point addition
+  - Toffoli count
+  - ECDLP
+  - formal verification

@@ -1,0 +1,114 @@
+--- a/src/point_add/mod.rs
++++ b/src/point_add/mod.rs
+@@ -1,6 +1,8 @@
+ mod hold_pass;
+ mod gate_fold;
+ mod named_controls;
++mod trackb_exact;
++mod trackb_wide;
+ mod seed_mult;
+ mod product_eraser;
+ mod last_veto;
+@@ -669,8 +671,16 @@
+     for line in recipe.lines(){if let Some((k,v))=line.split_once('='){std::env::set_var(k,v);}}
+     eprintln!("BIND81_RECIPE {}",recipe.replace('\n',";"));
+     let mut ops = build_point_add();
+-    {use std::io::Write;let mut f=std::io::BufWriter::new(std::fs::File::create("bind81-builder.raw").unwrap());
+-     for o in &ops {for v in [o.kind as u64,o.q_control2.0,o.q_control1.0,o.q_target.0,o.c_target.0,o.c_condition.0,o.r_target.0]{f.write_all(&v.to_le_bytes()).unwrap();}}f.flush().unwrap();}
++    if std::env::var("BIND81_DUMP_RAW").ok().as_deref() == Some("1") {
++        use std::io::Write;
++        let mut f = std::io::BufWriter::new(std::fs::File::create("bind81-builder.raw").unwrap());
++        for o in &ops {
++            for v in [o.kind as u64, o.q_control2.0, o.q_control1.0, o.q_target.0, o.c_target.0, o.c_condition.0, o.r_target.0] {
++                f.write_all(&v.to_le_bytes()).unwrap();
++            }
++        }
++        f.flush().unwrap();
++    }
+     if std::env::var("BIND81_RAW").ok().as_deref()==Some("1"){
+        let mut x=Op::empty();x.kind=OperationType::X;x.q_target=QubitId(0);ops.extend(std::iter::repeat_n(x,96));return apply_tail_nonce(ops,required_env("TAIL_NONCE"));
+     }
+@@ -750,6 +760,7 @@
+         if std::env::var("HP3").ok().as_deref()==Some("1"){ ops2 = hold_pass::exact_final_pass(ops2); }
+         if std::env::var("G1_EQUIV").ok().as_deref()==Some("1"){ ops2 = source_edits::run(ops2, include_str!("g1_equiv.txt")); }
+         if std::env::var("E1_RARE").ok().as_deref()==Some("1"){ ops2 = source_edits::run(ops2, include_str!("e1_rare.txt")); }
++        ops2 = trackb_post(ops2);
+         return ops2;
+     }
+     let dead_rows: Vec<usize> = include_str!("dead-direct64-q1228.idx")
+@@ -771,6 +782,75 @@
+ }
+ 
+ 
++fn trackb_post(ops: Vec<Op>) -> Vec<Op> {
++    if std::env::var("TRACKB_OFF").ok().as_deref() == Some("1") {
++        return ops;
++    }
++    let n = ops.len();
++    assert!(n >= 96, "trackb_post: short stream");
++    let tail = ops[n - 96..].to_vec();
++    assert!(
++        tail.iter().all(|o| o.kind == OperationType::X),
++        "trackb_post: expected 96-X tail"
++    );
++    let mut body = ops[..n - 96].to_vec();
++    let count_t = |v: &[Op]| {
++        v.iter()
++            .filter(|o| matches!(o.kind, OperationType::CCX | OperationType::CCZ))
++            .count()
++    };
++    let (nq0, _, _, _) = crate::circuit::analyze_ops(body.iter());
++    let hmr0 = body.iter().filter(|o| o.kind == OperationType::Hmr).count();
++    let r0 = body.iter().filter(|o| o.kind == OperationType::R).count();
++    let t0 = count_t(&body);
++
++    body = gate_fold::finish_rounds(gate_fold::apply(body));
++    let t_gf = count_t(&body);
++    let named = named_controls::apply_in_place(&mut body);
++    let t_nc = count_t(&body);
++    eprintln!("TRACKB_INIT t={t0} -> gate_fold={t_gf} -> named={t_nc} ({named:?})");
++
++    for round in 0..4 {
++        let tb = count_t(&body);
++        let (b1, c1) = trackb_exact::cancel(body);
++        let b2 = trackb_wide::simplify_products(b1);
++        let t2 = count_t(&b2);
++        let b3 = trackb_wide::simplify_classical(b2);
++        let t3 = count_t(&b3);
++        let (b4, r1) = trackb_exact::rows(b3);
++        let t4 = count_t(&b4);
++        let (b5, p1) = trackb_exact::products(b4);
++        let t5 = count_t(&b5);
++        let (b6, c2) = trackb_exact::cancel(b5);
++        let b7 = gate_fold::finish_rounds(gate_fold::apply(b6));
++        let mut b8 = b7;
++        let nm = named_controls::apply_in_place(&mut b8);
++        let t8 = count_t(&b8);
++        body = hold_pass::exact_final_pass(b8);
++        let ta = count_t(&body);
++        eprintln!(
++            "TRACKB_R{round} t={tb} -> wide={t2} -> class={t3} -> rows={t4}(-{r1}) -> prod={t5}(-{p1}) -> gf+nc={t8} -> hp3={ta} cancel={c1}+{c2} named={nm:?}"
++        );
++        if ta >= tb && c1 + c2 + r1 + p1 == 0 {
++            break;
++        }
++    }
++
++    let (nq1, _, _, _) = crate::circuit::analyze_ops(body.iter());
++    let hmr1 = body.iter().filter(|o| o.kind == OperationType::Hmr).count();
++    let r1 = body.iter().filter(|o| o.kind == OperationType::R).count();
++    eprintln!(
++        "TRACKB_DONE nq={nq0}->{nq1} t={t0}->{} hmr={hmr0}->{hmr1} r={r0}->{r1} ops={}",
++        count_t(&body),
++        body.len() + 96
++    );
++    assert!(nq1 <= nq0, "trackb_post must not increase qubit count ({nq0} -> {nq1})");
++    assert_eq!(hmr1, hmr0, "trackb_post must not change Hmr count ({hmr0} -> {hmr1})");
++    assert_eq!(r1, r0, "trackb_post must not change R count ({r0} -> {r1})");
++    body.extend(tail);
++    body
++}
++
+ mod affine_constant;
+ 
+ mod known_stream;

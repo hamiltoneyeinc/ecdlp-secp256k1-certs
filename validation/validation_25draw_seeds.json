@@ -1,0 +1,136 @@
+{
+  "track": "point-add-secp256k1-v1",
+  "candidate": "tracka-final-q1306",
+  "ops_sha256": "620f32334ba86293fcd755f66d555b2496893a30538783312f6cf6be56910579",
+  "nonce_tail_stripped": true,
+  "total_draws": 25,
+  "shots_per_draw": 102400,
+  "total_shots": 2560000,
+  "draws": [
+    {
+      "draw": 0,
+      "seed_hex": "",
+      "label": "commitment-only-default"
+    },
+    {
+      "draw": 1,
+      "seed_hex": "b5a036a8a0e95ff891ec2b1d53ac54312d47a6560fda9ef791021d043d72ab39",
+      "label": "sha256-final-draw-01"
+    },
+    {
+      "draw": 2,
+      "seed_hex": "47010b1a603d511f75e9ee9c980a39530d76b05bbb56591ba1f0d6fc30f924a9",
+      "label": "sha256-final-draw-02"
+    },
+    {
+      "draw": 3,
+      "seed_hex": "ebbb57066643e2a09b271bf848a83d79b690951fc126a9cf9490ec5142eee19a",
+      "label": "sha256-final-draw-03"
+    },
+    {
+      "draw": 4,
+      "seed_hex": "8645c24a884fa389a76eeb775a8ce20094794860b8ae40185422be7b8eb31881",
+      "label": "sha256-final-draw-04"
+    },
+    {
+      "draw": 5,
+      "seed_hex": "0d47e1f931a8059d57c501728674879af05caecca5ea514ef88d51c0d98d05cc",
+      "label": "sha256-final-draw-05"
+    },
+    {
+      "draw": 6,
+      "seed_hex": "58ac18c1533b4b7d3cd2e2d67448766b9c7c348af90dcbb69e154c78969b18a2",
+      "label": "sha256-final-draw-06"
+    },
+    {
+      "draw": 7,
+      "seed_hex": "9c599a3b531b31c132c0725d5c127d45711c68a3fd1cb328b13fb5358a95089a",
+      "label": "sha256-final-draw-07"
+    },
+    {
+      "draw": 8,
+      "seed_hex": "448ba329bdc5973fcd7af49d23cd49970024dc9d4f198665cc66e7010bcdd4af",
+      "label": "sha256-final-draw-08"
+    },
+    {
+      "draw": 9,
+      "seed_hex": "f7a84d7115ba2c10030ea40df425d8bce8e4368da7ddb84fbda77a576c1bed7c",
+      "label": "sha256-final-draw-09"
+    },
+    {
+      "draw": 10,
+      "seed_hex": "cc714a6b48e766241f4e23773802b7bd54b1c8d07f1bb2cc319bd72478017932",
+      "label": "sha256-final-draw-10"
+    },
+    {
+      "draw": 11,
+      "seed_hex": "b296ed9599e13b43afe18f834238b2b73ff78076513f3a25395cbe3cbf4f3f7e",
+      "label": "sha256-final-draw-11"
+    },
+    {
+      "draw": 12,
+      "seed_hex": "3d272c5e1f3f019563af76eab83e632fd3071668fec96c2ed3f556304a74b6bf",
+      "label": "sha256-final-draw-12"
+    },
+    {
+      "draw": 13,
+      "seed_hex": "a15265a5b83a21635b87c8717d6d35208a5cb71ca9c68810f6e8418a5b4eadd5",
+      "label": "sha256-final-draw-13"
+    },
+    {
+      "draw": 14,
+      "seed_hex": "84fcdf5df48ac8707599ed80193ce4a9674e9282f300ce47f2513248042606f3",
+      "label": "sha256-final-draw-14"
+    },
+    {
+      "draw": 15,
+      "seed_hex": "ce7e87888350349951b8fbad0f14968bd2c8f86c4ae7e655d950c56102e59536",
+      "label": "sha256-final-draw-15"
+    },
+    {
+      "draw": 16,
+      "seed_hex": "df844647e88f5e2a10019a875df0bbac4de95813b54da8e75fb17f22e06b8751",
+      "label": "sha256-final-draw-16"
+    },
+    {
+      "draw": 17,
+      "seed_hex": "3519575be5af5658a2ae5810ffcc23069827a7798c65ed5be2b2c16a89cdcf1b",
+      "label": "sha256-final-draw-17"
+    },
+    {
+      "draw": 18,
+      "seed_hex": "8dd1f72f927fa4b689b85f427e6a102beea9f487e6a7e2c0ab957f7fccc845e3",
+      "label": "sha256-final-draw-18"
+    },
+    {
+      "draw": 19,
+      "seed_hex": "20ff7a1912a81a94c35b1fa399697641801461f23adcf0cf98aa6a021fd43ddd",
+      "label": "sha256-final-draw-19"
+    },
+    {
+      "draw": 20,
+      "seed_hex": "36fc5099aba04c4ea2c8f2d6a6bc4ae2dd542b8e9ac2261c84a2c7a259db1a75",
+      "label": "sha256-final-draw-20"
+    },
+    {
+      "draw": 21,
+      "seed_hex": "828edb335466e0c7587b5976d578c7978daa4a334e3f19e12930a0ee4d08dbbc",
+      "label": "sha256-final-draw-21"
+    },
+    {
+      "draw": 22,
+      "seed_hex": "d9c2a3e1244f8284979389e00c68ad3f4f66d25fd4ffa0bf0d44577dca727822",
+      "label": "sha256-final-draw-22"
+    },
+    {
+      "draw": 23,
+      "seed_hex": "ec4a494dfa72fe04a973b5bf40bc93614a825720f0b8a525aeeedba6f3719bc4",
+      "label": "sha256-final-draw-23"
+    },
+    {
+      "draw": 24,
+      "seed_hex": "fc17068cc90904dcf01d8484a7947b4921bda80221f666c2f161f1adcd29e37a",
+      "label": "sha256-final-draw-24"
+    }
+  ]
+}

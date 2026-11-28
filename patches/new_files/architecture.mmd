@@ -1,0 +1,78 @@
+flowchart TD
+  Target["Target primitive: quantum P plus classical Q on secp256k1"]
+  Algorithm["Algorithm"]
+  Optimization["Optimization"]
+
+  Target --> Algorithm
+  Target --> Optimization
+
+  %% Algorithm: sequential reversible point-addition phase structure (leapfrog.rs)
+  Phases["Affine P plus Q in eight in-place phases: x -= Qx, y -= Qy, y /= x gives lambda, x += 3Qx, x -= lambda squared, y *= x, y -= Qy, x = Qx - x; x offsets fused into walk seed and unseed"]
+  DivLeg["1. Division leg (divide, Q62_DIV 0..126): forward LFA2 walk (138 ticks, e up to 5) with payload fused -> endpoint resolve -> rails-only reverse walk clears division tape and restores x"]
+  Square["2. Chained-row square in 2^128 frame: x_new = x - lambda squared; G0..G18 carry chains exact to col 258; 44-bit guards on square_split and witness_product; SQC_T=40 and SQC_G=40"]
+  MulLeg["3. Multiplication leg (multiply, Q62_MUL 36..126): independent rails-only forward LFA2 walk on x_new builds second tape -> payload-fused reversed walkback computes y_out = lambda * x_new, consumes tape, and restores x_new"]
+  Walk["Leapfrog LFA2 walk (extended from zuiris R=124 to R=138): two odd signed rails; per tick two forced add-halves, one choice add-halve, and 0-5 extra halvings via 8-way barrel; Q62 6-tick records and K223 budget"]
+  Tape["Tape: one 5-bit letter per tick plus Q62 block bits (0..126 div, 36..126 mul); tick 0 letter re-derived at end"]
+  Cells["Payload cells: A2R direct-E and lean reverse ticks; chunked modular adds with exact rail seams and widened compares and fold windows"]
+  Cleanup["Cleanup: both LFA2 legs complete forward-plus-reverse walks restoring inputs x and x_new and returning all scratch qubits to zero"]
+  Post["Dynamic exact post-passes: product, affine, quadratic, truth, exact_stream, reader_flow, tracka_wide, cond_pass, classical factors, hold_pass, gate_fold, named_controls, exact_final_pass; 96-op nonce tail stripped"]
+
+  Algorithm --> Phases
+  Phases --> DivLeg
+  DivLeg --> Square
+  Square --> MulLeg
+  MulLeg --> Cleanup
+  DivLeg -.-> Walk
+  MulLeg -.-> Walk
+  Walk --> Tape
+  Walk --> Cells
+  Tape --> Cleanup
+  Cells --> Cleanup
+  Cleanup --> Post
+
+  %% Optimization: reliability and score architecture
+  Base["Base: zuiris b4f4db0a76 R=124 LFA2/Q62 architecture on ecdsa.fail (1,227q x 721,696 CCX+CCZ, calibrated for 9,024-shot track)"]
+  Length["Walk length: extended zuiris R=124 LFA2 to R=138 ticks (18 fewer than 156-tick e<=3 base); 0 unparked across 200M dual-schedule holdout walks"]
+  Widths["Width table: 50M-walk training census + margin 4 + full width ticks 0..5; corrected 12-bit t0_m_on 100M holdouts: Q62_DIV 0/100M ovf, Q62_MUL 2/100M ovf (ticks 64, 70)"]
+  Cap["Qubit cap 1,306: fits widened 138-tick LFA2 rails, widened compares, and exact square carry tails (-54 qubits vs 1,360 leader)"]
+  Windows["Windows: LFQ_RW=0 exact rail seams; GO_CHUNK=+17 (min approx compare 34 bits); LF_CMP_SHIFT=1,14; LFA2_FWIN=RWIN=76; LF_MERGED_WIN=76; LF_CELL_FOLD_MIN=78; FOLD_GUARD=36; ERASE_COMPARE=40; HEO_FIT_K=40"]
+  SqExact["Square: G0..G13 extended to exact col 258; square_split +20 cols (44-bit guard); witness_product 79 bits (44-bit guard); SQC_T=40, SQC_G=40, G3_SQ_EXACT_SPLIT=1, SQ_ASM_TAIL=200"]
+  Unbound["All SHA3-bound and empirical tables OFF: sq_leader.zst, frozen_stack, micro_compose, bind81, qstep87, armi94, dead-direct64-q1228.idx, g1_equiv, e1_rare, LFG_VETO, RAIL_OPT_NARROW, Q62_PK"]
+  NoTail["96-op TAIL_NONCE identity tail stripped: exact -96 op delta (12,757,054 to 12,756,958); zero nonce or seed grinding"]
+  Contract["Inherited GCD Skywalk contract preserved verbatim: error only bought down, zero error-for-score trade"]
+
+  Optimization --> Base
+  Optimization --> Length
+  Optimization --> Widths
+  Optimization --> Cap
+  Optimization --> Windows
+  Optimization --> SqExact
+  Optimization --> Unbound
+  Optimization --> NoTail
+  Optimization --> Contract
+  Base --> Walk
+  Length --> DivLeg
+  Length --> MulLeg
+  Widths --> Walk
+  Cap --> Cells
+  Windows --> Cells
+  SqExact --> Square
+  Unbound --> Post
+  NoTail --> Post
+
+  %% Metrics and validation evidence
+  Metrics["Metrics: 1,306 peak logical qubits; 2,015 classical bits; Draw 00 avg 829,597.153 CCX+CCZ (rounded 829,597); 12,756,958 emitted ops (-481,435 vs leader)"]
+  Depth["Toffoli depth equals rounded average executed CCX+CCZ (serial stream: 829,597 on Draw 00)"]
+  Score["Draw 00 score: 1,306 x 829,597 = 1,083,453,682 vs 1,174,723,120 snapshot leader (-91,269,438 / -7.769%)"]
+  Validation["Local unmodified upstream eval_circuit (25 fixed seeds x 102,400 shots = 2,560,000 shots, 0/0/0) + dual C++17 verifiers (0/7,693,120 distinct shots, 0/2,048 equiv vs gnuchev)"]
+  Model["Hybrid per-shot error estimate: point ~2.9e-8 (~0.3%/draw), companion UB ~1.0e-7 to 1.1e-7 (~1.1%/draw); end-to-end 0/7.69M 95% UB <= 3.90e-7/shot"]
+  Artifact["ops.bin sha256 620f32334ba86293fcd755f66d555b2496893a30538783312f6cf6be56910579; bit-for-bit identical pinned ecdlp-point-add overlay build"]
+
+  Post --> Metrics
+  Cap --> Metrics
+  Metrics --> Depth
+  Depth --> Score
+  Score --> Validation
+  Contract --> Model
+  Validation --> Model
+  Validation --> Artifact

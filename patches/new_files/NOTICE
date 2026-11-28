@@ -1,0 +1,41 @@
+Attribution and Modification Notice (Apache License 2.0 Section 4)
+==================================================================
+
+1. Upstream Base (Apache License 2.0 via ECDSA.fail Terms of Service Section 5):
+   - Source: Layr-Labs/ecdsafail-challenge, promoted main commit
+     b4f4db0a76538e25851b771a727bc2b4d2b5919d (2026-11-20, author: zuiris / Max Skorikov),
+     building on the ECDSA.fail lineage (spookyfrog 14 / jackylee0424, BitWonka,
+     white-noise, krishparadox, leech1996, MonitSharma, kaankolcu, Matt Zweil / @mochimodev).
+   - License grant: Per Eigen Labs, Inc. ECDSA.fail Terms of Service Section 5
+     (https://ecdsa.fail/terms, effective October 7, 2026, "Winning submissions — Apache 2.0 grant"),
+     every submission promoted to the repository's main branch is incorporated under
+     the Apache License 2.0, granting Eigen Labs and all downstream recipients a perpetual,
+     irrevocable, worldwide, royalty-free license under Apache 2.0 to reproduce, prepare
+     derivative works, publicly display, publicly perform, sublicense, and distribute it.
+   - Full Apache License 2.0 text: see LICENSE-APACHE-2.0 in this directory.
+
+2. Prominent Notice of Modified Files (Apache License 2.0 Section 4(b)):
+   Modified from pristine Layr-Labs/ecdsafail-challenge@b4f4db0a76538e25851b771a727bc2b4d2b5919d
+   on 2026-11-28 by Christopher Hamilton (hardened 138-tick LFA2 low-error port for ECDLP.ai):
+     - src/point_add/a2_rails.rs
+     - src/point_add/leapfrog.rs
+     - src/point_add/mod.rs
+     - src/point_add/narrow.rs
+     - src/point_add/pingpong.rs
+     - src/point_add/sqc.rs
+     - src/point_add/sqc/chain_groups.rs
+     - src/point_add/square_split.rs
+     - src/point_add/y15_onefold.rs
+   Original replacement and new files authored by Christopher Hamilton (MIT License):
+     - src/point_add/stream_pipeline.rs
+     - src/point_add/exact_stream.rs
+     - src/point_add/reader_flow.rs
+     - src/point_add/tracka_wide/{mod.rs,product7_simplify.rs,table.rs}
+     - src/point_add/leapfrog_data/{a2_hard_steps.txt,a2_hard_anch.txt}
+     - src/point_add/SUBMISSION.md, src/point_add/architecture.mmd
+
+3. Third-Party Harness Attribution (CC BY 4.0):
+   - Unmodified harness files src/{circuit,sim,weierstrass_elliptic_curve}.rs originate from
+     zkp_ecc (Tanuj Khattar, Ryan Babbush et al., DOI 10.5281/zenodo.19196956, CC BY 4.0).
+   - Verbatim GCD Skywalk (8ee337c) and PR 419 (cc7f10e) limiting contracts are preserved
+     in src/point_add/SUBMISSION.md.
