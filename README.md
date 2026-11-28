@@ -2,24 +2,27 @@
 
 **Author:** Christopher Hamilton, O.D. (Independent Researcher)  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
-**Manuscript:** [paper/main.pdf](paper/main.pdf) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24637256`](https://doi.org/10.5281/zenodo.24637256) | **Live `#1` Receipt:** [`f2b22a43`](https://github.com/ecdlp-contest/ecdlp-point-add/commit/f2b22a43e97aaf9866217da127a5aa50b884d599) (`sub_mx0xvhq1_j3kq2n`)  
+**Manuscript:** [paper/main.pdf](paper/main.pdf) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
 
 This repository holds a reproducible, low-error reversible quantum circuit construction for mixed affine `secp256k1` point addition (`P <- P + Q`, quantum `P`, classical `Q`). It targets the 102,400-shot private-seed [`ECDLP.ai`](https://ecdlp.ai/?track=point-add-secp256k1-v1) (`point-add-secp256k1-v1`) benchmark and extends `zuiris`'s 124-tick `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`) to 138 ticks.
 
 ## Key Verified Metrics
 
-| Metric | Snapshot Leader (`@gnuchev` `sub_mvhtk0hd_3ka8qy`, `2026-11-28 11:02 UTC`) | This Circuit (`Draw 00`) | Delta |
-|---|---:|---:|---:|
-| Peak logical qubits | `1,360` | **`1,306`** | **`-54`** |
-| Classical bits | `1,907` | `2,015` | `+108` |
-| Emitted operations | `13,238,393` | **`12,756,958`** | **`-481,435`** (`-96` nonce tail) |
-| Avg executed `CCX+CCZ` (depth = count) | `863,767` | **`829,597`** (`829,597.153`) | **`-34,170`** |
-| Contest score (`Q x round(avg CCX+CCZ)`) | `1,174,723,120` | **`1,083,453,682`** | **`-91,269,438` (`-7.769%`)** |
-| 25-draw local KVM mean `CCX+CCZ` (`2,560,000` shots) | — | **`829,592.570`** (stdev `3.181`) | Score at rounded mean: **`1,083,448,458` (`-7.770%`)** |
-| `ops.bin` SHA-256 | `ddfc74d8...7aaa3a` | **`620f32334ba86293...6910579`** | Deterministic `env -i` overlay |
+- **Official live `#1` on `ECDLP.ai` (`2026-11-28 21:59 UTC`, `sub_mx0xvhq1_j3kq2n`):** Accepted and merged by `@trusted-worker` to [`ecdlp-contest/ecdlp-point-add@f2b22a43`](https://github.com/ecdlp-contest/ecdlp-point-add/commit/f2b22a43e97aaf9866217da127a5aa50b884d599) on a fresh private 102,400-shot seed at **`1,306` logical qubits x `829,590` avg executed `CCX+CCZ` = `1,083,444,540`** (**`-91,278,580` / `-7.770%`** below prior `#1` `@gnuchev` `1,174,723,120`). *(Serial Toffoli depth equals count on each seed; the `ECDLP.ai` API displays trusted-worker count `829,590` alongside submitted Draw-00 metadata depth `829,597`.)*
 
-- **Provenance and cost disclosure:** The `-7.769%` reduction below `@gnuchev` comes primarily from porting `zuiris`'s `1,227 q x 721,696 T` `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`). Low-error hardening adds `+79` logical qubits and `+107,901` Draw-0 `CCX+CCZ` (`+14.95%`) above raw `b4f4db0a76`.
-- **Scope and error rates:** This circuit optimizes one mixed affine point-addition primitive with logical qubits only. It carries no implication for current ECDSA security and is approximate on uniform random inputs (not exact for adversarial inputs). Corrected 12-bit `t0_m_on` dual-schedule 100M-walk holdouts measure `0 / 100M` overflows (`0` unparked, 95% UB `<= 3.00e-8`) on `Q62_DIV (0..126)` and `2 / 100M` overflows (`tick 64: 1`, `tick 70: 1`, `0` unparked, 95% CI `[2.42e-9, 7.22e-8]`, 95% UB `<= 6.30e-8`) on `Q62_MUL (36..126)`. Combined with `~9.2e-9` analytical non-walk terms, the hybrid per-shot estimate is point `~2.9e-8`/shot (`~0.3%`/102.4k draw) with companion upper bound `~1.0e-7`–`1.1e-7`/shot (`~1.1%`/draw); we do not claim a `>10x` reduction below `@gnuchev`'s modeled `~1.2e-7`/shot (`1.2%`/draw). End-to-end testing observed `0` failures in `7,693,120` distinct shots across 3 disjoint SHAKE256 domains (one-sided 95% Clopper-Pearson UB `<= 3.90e-7`/shot) and `0 / 2,048` sampled output disagreements against `@gnuchev`. Official `#1` rank is claimed only after trusted `ECDLP.ai` server reproduction.
+| Metric | Prior `#1` (`@gnuchev` `sub_mvhtk0hd_3ka8qy`) | Local Commitment (`Draw 00`) | **Official Live `#1` (`sub_mx0xvhq1_j3kq2n`)** |
+|---|---:|---:|---:|
+| Peak logical qubits | `1,360` | `1,306` (`-54`) | **`1,306`** (**`-54`**) |
+| Classical bits | `1,907` | `2,015` (`+108`) | `2,015` |
+| Emitted operations | `13,238,393` | `12,756,958` (`-481,435`) | **`12,756,958`** |
+| Avg executed `CCX+CCZ` | `863,767` | `829,597` (`829,597.153`) | **`829,590`** (**`-34,177`**) |
+| Contest score (`Q x round(avg CCX+CCZ)`) | `1,174,723,120` | `1,083,453,682` (`-7.769%`) | **`1,083,444,540`** (**`-7.770%`**) |
+| 25-draw local KVM mean `CCX+CCZ` (`2,560,000` shots) | — | `829,592.570` (stdev `3.181`) | Score at rounded mean: `1,083,448,458` (`-7.770%`) |
+| `ops.bin` SHA-256 | `ddfc74d8...7aaa3a` | `620f32334ba86293...6910579` | **`620f32334ba86293...6910579`** |
+
+- **Provenance and cost disclosure:** The `-7.770%` (`-7.769%` Draw 00) reduction below `@gnuchev` comes primarily from porting `zuiris`'s `1,227 q x 721,696 T` `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`). Low-error hardening adds `+79` logical qubits and `+107,901` Draw-0 `CCX+CCZ` (`+14.95%`) above raw `b4f4db0a76`.
+- **Scope, shot breakdown, and error rates:** This circuit optimizes one mixed affine point-addition primitive with logical qubits only. It carries no implication for current ECDSA security and is approximate on uniform random inputs (not exact for adversarial inputs). Corrected 12-bit `t0_m_on` dual-schedule 100M-walk holdouts measure `0 / 100M` overflows (`0` unparked, 95% UB `<= 3.00e-8`) on `Q62_DIV (0..126)` and `2 / 100M` overflows (`tick 64: 1`, `tick 70: 1`, `0` unparked, 95% CI `[2.42e-9, 7.22e-8]`, 95% UB `<= 6.30e-8`) on `Q62_MUL (36..126)`. Combined with `~9.2e-9` analytical non-walk terms, the hybrid per-shot estimate is point `~2.9e-8`/shot (`~0.3%`/102.4k draw) with companion upper bound `~1.0e-7`–`1.1e-7`/shot (`~1.1%`/draw); we do not claim a `>10x` reduction below `@gnuchev`'s modeled `~1.2e-7`/shot (`1.2%`/draw). End-to-end local testing observed `0` failures in `7,693,120` distinct shots across 3 disjoint SHAKE256 domains — **`2,560,000`** local `eval_circuit` shots (`25/25` fixed-seed draws) plus **`5,133,120`** dual-verifier and equivalence shots (`ecdsa_v1`: `2,569,024`; blind `ecdsa_v2`: `2,560,000`; sampled equivalence: `4,096`; one-sided 95% Clopper-Pearson UB `<= 3.90e-7`/shot; `0 / 2,048` sampled output disagreements against `@gnuchev`). *(Clarification on the immutable merged `SUBMISSION.md` at `f2b22a43`: its summary line groups all `7,693,120` local shots under the verifier total; the exact split is `2,560,000` `eval_circuit` + `5,133,120` dual-verifier/equivalence shots as itemized in [AUDIT.md](AUDIT.md).)*
 - **Track B (`ecdsa.fail`) Compiler Note:** See [SUBMISSION_TRACK_B.md](SUBMISSION_TRACK_B.md) for a zero-measurement exact compiler pass on unmodified `b4f4db0a76` (`-26.000` `CCX+CCZ`, `-1,408,260` total emitted ops = `-1,408,234` non-Toffoli/Clifford ops, identical `101/64/0` error counts across `50,176` unbiased shots, `12/11/0` in offline KVM without nonce grinding). It is archived as a research note only and is not submitted to `ecdsa.fail`.
 
 ## Upstream Licensing & Apache 2.0 Compliance
@@ -57,6 +60,7 @@ g++ -O3 -std=c++17 -pthread verifiers/a2_walk_census.cpp -o /tmp/a2_walk_census
   title   = {Hardened Low-Error secp256k1 Quantum Point-Addition Circuit (ECDLP.ai Track A)},
   year    = {2026},
   version = {1.0.0},
+  doi     = {10.5281/zenodo.24637256},
   url     = {https://github.com/hamiltoneyeinc/ecdlp-secp256k1-certs}
 }
 ```
