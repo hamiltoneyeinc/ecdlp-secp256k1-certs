@@ -2,7 +2,7 @@
 
 **Author:** Christopher Hamilton, O.D. (Independent Researcher)  
 **Contact:** `christopherhamiltonresearch@gmail.com`  
-**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24637256`](https://doi.org/10.5281/zenodo.24637256) | **Live `#1` Receipt:** [`f2b22a43`](https://github.com/ecdlp-contest/ecdlp-point-add/commit/f2b22a43e97aaf9866217da127a5aa50b884d599) (`sub_mx0xvhq1_j3kq2n`)  
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.24637255`](https://doi.org/10.5281/zenodo.24637255) | **Live `#1` Receipt:** [`f2b22a43`](https://github.com/ecdlp-contest/ecdlp-point-add/commit/f2b22a43e97aaf9866217da127a5aa50b884d599) (`sub_mx0xvhq1_j3kq2n`)  
 **Manuscript:** [paper/main.pdf](paper/main.pdf) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
 
 This repository holds a reproducible, low-error reversible quantum circuit construction for mixed affine `secp256k1` point addition (`P <- P + Q`, quantum `P`, classical `Q`). It targets the 102,400-shot private-seed [`ECDLP.ai`](https://ecdlp.ai/?track=point-add-secp256k1-v1) (`point-add-secp256k1-v1`) benchmark and extends `zuiris`'s 124-tick `LFA2`/`Q62` architecture (`Layr-Labs/ecdsafail-challenge@b4f4db0a76`) to 138 ticks.
@@ -60,7 +60,7 @@ g++ -O3 -std=c++17 -pthread verifiers/a2_walk_census.cpp -o /tmp/a2_walk_census
   title   = {Hardened Low-Error secp256k1 Quantum Point-Addition Circuit (ECDLP.ai Track A)},
   year    = {2026},
   version = {1.0.0},
-  doi     = {10.5281/zenodo.24637256},
+  doi     = {10.5281/zenodo.24637255},
   url     = {https://github.com/hamiltoneyeinc/ecdlp-secp256k1-certs}
 }
 ```
