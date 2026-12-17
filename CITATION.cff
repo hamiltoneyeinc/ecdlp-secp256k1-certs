@@ -1,19 +1,22 @@
 cff-version: 1.2.0
-title: "Hardened Low-Error secp256k1 Quantum Point-Addition Circuit (ECDLP.ai Track A)"
+title: "A Hardened Low-Error Quantum Circuit for secp256k1 Point Addition with 1,306 Logical Qubits and 8.30e5 Average Toffoli-Class Gates"
 message: "Mixed-license release: original code, verifiers, census tooling, and our added patch lines are MIT; upstream Layr-Labs/ecdsafail-challenge@b4f4db0a76 promoted main base is Apache-2.0 per https://ecdsa.fail/terms Section 5 (LICENSE-APACHE-2.0); manuscript, transcripts, and unmodified zkp_ecc NOTICE are CC-BY-4.0. Please cite this release and its Zenodo DOI."
 type: software
-version: "1.0.0"
-date-released: "2026-11-28"
+version: "1.1.0"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25334733"
 authors:
   - family-names: Hamilton
     given-names: Christopher
     name-suffix: "O.D."
+    orcid: "https://orcid.org/0009-0007-5367-8615"
     email: christopherhamiltonresearch@gmail.com
     affiliation: Independent Researcher
 repository-code: "https://github.com/hamiltoneyeinc/ecdlp-secp256k1-certs"
 url: "https://hamiltoneyeinc.github.io/"
 license:
   - MIT
+  - Apache-2.0
   - CC-BY-4.0
 keywords:
   - quantum circuits
@@ -21,4 +24,5 @@ keywords:
   - elliptic curve point addition
   - Toffoli count
   - ECDLP
-  - formal verification
+  - clean-room simulation
+  - Monte Carlo census
