@@ -1,7 +1,7 @@
 # A Hardened Low-Error Quantum Circuit for `secp256k1` Point Addition (`ECDLP.ai` Track A)
 
 **Author:** Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615); `christopherhamiltonresearch@gmail.com`), Independent Researcher  
-**Preprint PDF (14 pages, v1.1.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `4f964035d2bfd14c198a747df4cd822402500485bb45f2bae66a1c96c624ed59`; [LaTeX source](paper/main.tex), [figure script](paper/make_figures.py))  
+**Preprint PDF (14 pages, v1.1.0):** [`paper/main.pdf`](paper/main.pdf) (SHA-256 `a2e0f5d0c4b1385926e95e8cc3e909ab0c31f653cf2623069dec99908d024a61`; [LaTeX source](paper/main.tex), [figure script](paper/make_figures.py))  
 **Zenodo DOI (`v1.1.0`):** [`10.5281/zenodo.25334733`](https://doi.org/10.5281/zenodo.25334733) (evergreen concept DOI: [`10.5281/zenodo.24637255`](https://doi.org/10.5281/zenodo.24637255); historical `v1.0.0`: [`10.5281/zenodo.24637256`](https://doi.org/10.5281/zenodo.24637256))  
 **Live `#1` Receipt:** [`f2b22a43`](https://github.com/ecdlp-contest/ecdlp-point-add/commit/f2b22a43e97aaf9866217da127a5aa50b884d599) (`sub_mx0xvhq1_j3kq2n`) | **Audit:** [AUDIT.md](AUDIT.md) | **Overview:** https://hamiltoneyeinc.github.io/posts/secp256k1-dna-minimizers-ramsey-20261128/
 
